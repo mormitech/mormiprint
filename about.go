@@ -9,13 +9,14 @@ import (
 )
 
 // appMenu is the menu of the main window, the way each system does it. On macOS that is the application menu (About,
-// Hide, Quit) plus Edit and Window. On Windows and Linux there is a Help menu with About mormiPrint. About opens a
+// Check for Updates, Hide, Quit) plus Edit and Window. On Windows and Linux there is a Help menu with Check for Updates and About mormiPrint. About opens a
 // window of its own, so that it can have real links (the system's message boxes cannot).
 func appMenu(app *App) *menu.Menu {
 	m := menu.NewMenu()
 	if runtime.GOOS == "darwin" {
 		appMenu := m.AddSubmenu("mormiPrint")
 		appMenu.AddText("About mormiPrint", nil, func(*menu.CallbackData) { app.showAbout() })
+		appMenu.AddText("Check for Updates…", nil, func(*menu.CallbackData) { app.checkForUpdates() })
 		appMenu.AddSeparator()
 		appMenu.AddText("Hide mormiPrint", keys.CmdOrCtrl("h"), func(*menu.CallbackData) { wruntime.Hide(app.ctx) })
 		appMenu.AddSeparator()
@@ -25,6 +26,8 @@ func appMenu(app *App) *menu.Menu {
 		return m
 	}
 	help := m.AddSubmenu("Help")
+	help.AddText("Check for Updates…", nil, func(*menu.CallbackData) { app.checkForUpdates() })
+	help.AddSeparator()
 	help.AddText("About mormiPrint", nil, func(*menu.CallbackData) { app.showAbout() })
 	return m
 }

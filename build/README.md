@@ -33,3 +33,13 @@ build with `wails build`.
 - `info.json` - Application details used for Windows builds. The data here will be used by the Windows installer,
   as well as the application itself (right click the exe -> properties -> details)
 - `wails.exe.manifest` - The main application manifest file.
+## The icon
+
+`appicon.svg` is the drawing the icon is made from: the open flatbed scanner (drawn for this) with the marmot of
+mormiCommander's `build/appicon.svg` at the bottom right, on the same tile as mormiCommander and mormiAmp. The build
+does not read it. After a change, make the other two again:
+
+    rsvg-convert build/appicon.svg -w 1024 -h 1024 -o build/appicon.png
+    python3 -c "from PIL import Image; Image.open('build/appicon.png').save('build/windows/icon.ico', sizes=[(s, s) for s in (16, 24, 32, 48, 64, 128, 256)])"
+
+`wails build` makes the macOS `iconfile.icns` from `appicon.png`.
