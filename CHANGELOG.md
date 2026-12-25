@@ -3,7 +3,7 @@
 All notable changes to mormiPrint are listed here, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the versions are the [releases](https://github.com/mormitech/mormiprint/releases).
 
-## Unreleased
+## 0.9.0 – 2026-12-25
 
 ### Added
 - **Check for Updates** (in the mormiPrint menu on macOS, in Help on Windows and Linux). It asks GitHub for the latest release only

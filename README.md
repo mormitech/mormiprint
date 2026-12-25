@@ -39,6 +39,8 @@ into one PDF. No driver, no vendor software, no account.
   dashed page ([screenshot](docs/screenshots/08-insert-marker.png)).
 - **Save as PDF.** One PDF with all pages, in the order shown. The scanned JPEGs are embedded as they came from the scanner.
 - **Picks up where you left off.** The pages of the last session are restored when you reopen the app.
+- **Updates itself when you ask.** **Check for Updates** (the mormiPrint menu on macOS, Help on Windows and Linux) finds a newer
+  release, checks the download against its published checksum, installs it and restarts.
 - **Follows your system.** Light or dark mode, and the About window in the place each system puts it.
 
 <table>
@@ -89,8 +91,9 @@ Releases are not code-signed. Found a scanner that does not work? [Open an issue
 
 ## Privacy
 
-mormiPrint talks to scanners on your local network and to nothing else: it refuses any address that is not a local one, and it
-sends nothing anywhere (no telemetry, nothing uploaded). It writes three things, which you can delete at any time:
+mormiPrint talks to scanners on your local network, and refuses any scanner address that is not a local one. The one exception is
+**Check for Updates**: only when you choose it, the app asks GitHub for the latest release, and downloads it if you say so. There is
+no telemetry and nothing is uploaded. It writes three things, which you can delete at any time:
 
 | What | Where (macOS · Windows · Linux) |
 |---|---|
@@ -126,6 +129,7 @@ On Linux also `libgtk-3-dev libwebkit2gtk-4.1-dev`, and build with `-tags webkit
 | `main.go`, `about.go` | the window, the menus per system, the `--about` and `--info` windows |
 | `app.go`, `session.go` | the methods the UI calls: scanners, scan, pages, PDF, settings; the saved session |
 | `internal/escl` | eSCL: capabilities, options, the scan client, mDNS discovery and the scanner list |
+| `updater*.go`, `internal/update` | Check for Updates: finds, checks and installs a newer release |
 | `internal/pdf` | PDF writer (JPEGs embedded as they are) |
 | `frontend/` | the UI (vanilla JS, built with Vite) |
 | `packaging/windows` | the Inno Setup installer script |
