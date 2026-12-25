@@ -55,6 +55,7 @@ PackageLocale: en-US
 Publisher: mormitech
 PublisherUrl: https://github.com/mormitech
 PublisherSupportUrl: https://github.com/${repo}/issues
+PrivacyUrl: https://github.com/${repo}#privacy
 PackageName: mormiPrint
 PackageUrl: https://github.com/${repo}
 License: MIT
