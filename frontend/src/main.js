@@ -99,10 +99,19 @@ async function setDevices(list) {
   }
 }
 
+// The window's title: the scanner's name, or the progress of an update download (Check for Updates, updater.go).
+let titleBase = 'mormiPrint', updateNote = '';
+function setTitle() { WindowSetTitle(updateNote ? `${titleBase} – ${updateNote}` : titleBase); }
+EventsOn('update-progress', (done, total) => {
+  updateNote = done < 0 ? '' : total > 0 ? `downloading the update, ${Math.floor((done / total) * 100)}%` : 'downloading the update…';
+  setTitle();
+});
+
 async function select(guid) {
   selected = guid;
   const d = devices.find((x) => x.guid === guid);
-  WindowSetTitle(d ? `mormiPrint – ${d.name}` : 'mormiPrint');
+  titleBase = d ? `mormiPrint – ${d.name}` : 'mormiPrint';
+  setTitle();
   ready = false;
   choices = null;
   scan = {state: 'idle', message: ''};

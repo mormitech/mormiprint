@@ -3,6 +3,18 @@
 All notable changes to mormiPrint are listed here, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the versions are the [releases](https://github.com/mormitech/mormiprint/releases).
 
+## 0.9.0 – 2026-12-25
+
+### Added
+- **Check for Updates** (in the mormiPrint menu on macOS, in Help on Windows and Linux). It asks GitHub for the latest release only
+  when you choose it. A newer version can be downloaded and installed from the app, which then restarts: the .app on macOS, the
+  installed copy on Windows (through the setup program), the program file on Linux. Every download is checked against the
+  release's `SHA256SUMS.txt`; a copy that cannot update itself (for one, a Windows copy from the zip) gets the releases page.
+- Releases carry a `SHA256SUMS.txt` with the checksums of their files.
+
+### Changed
+- A new icon: an open flatbed scanner, with the marmot at the bottom right, as in mormiCommander and mormiAmp.
+
 ## 0.8.2 – 2026-10-28
 
 ### Changed
