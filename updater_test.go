@@ -11,7 +11,7 @@ import (
 )
 
 func TestBundleOf(t *testing.T) {
-	if got := bundleOf("/Applications/mormiprint.app/Contents/MacOS/mormiprint"); got != "/Applications/mormiprint.app" {
+	if got := bundleOf("/Applications/mormiprint.app/Contents/MacOS/mormiprint"); got != filepath.FromSlash("/Applications/mormiprint.app") {
 		t.Errorf("bundleOf = %q", got)
 	}
 	if got := bundleOf("/usr/local/bin/mormiprint"); got != "" {
