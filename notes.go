@@ -31,8 +31,8 @@ func plainNotes(md string) string {
 	md = mdComment.ReplaceAllString(md, "")
 	var out []string
 	verbatim := map[int]bool{} // the lines of code blocks, whose marks stay
-	open := false  // the last line may be continued by the next one
-	blank := false // an empty line is due before the next one
+	open := false              // the last line may be continued by the next one
+	blank := false             // an empty line is due before the next one
 	fence := false
 	add := func(line string, continues bool) {
 		if blank && len(out) > 0 {
