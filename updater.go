@@ -24,6 +24,7 @@ import (
 	"strings"
 	"sync"
 	"time"
+	"unicode"
 
 	"mormiprint/internal/update"
 
@@ -48,6 +49,9 @@ var (
 		return p, nil
 	}
 )
+
+// notesMax is how many characters of the release notes the update dialog shows.
+const notesMax = 600
 
 // updateBusy is set while a check or a download runs, so the command does not start twice.
 var updateBusy sync.Mutex
@@ -232,11 +236,19 @@ func (a *App) offerPage(title, msg string) {
 	}
 }
 
-// notesSummary is the start of the release notes, short enough for a dialog.
+// notesSummary is the start of the release notes as plain text, short enough for a dialog.
 func notesSummary(notes string) string {
-	notes = strings.TrimSpace(strings.ReplaceAll(notes, "\r\n", "\n"))
-	if r := []rune(notes); len(r) > 600 {
-		notes = strings.TrimSpace(string(r[:600])) + "…"
+	notes = plainNotes(notes)
+	r := []rune(notes)
+	if len(r) <= notesMax {
+		return notes
 	}
-	return notes
+	cut := notesMax
+	for i := notesMax; i > notesMax/2; i-- { // end at a whole word when there is one near
+		if unicode.IsSpace(r[i]) {
+			cut = i
+			break
+		}
+	}
+	return strings.TrimSpace(string(r[:cut])) + "…"
 }

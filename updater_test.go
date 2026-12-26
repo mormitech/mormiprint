@@ -20,12 +20,19 @@ func TestBundleOf(t *testing.T) {
 }
 
 func TestNotesSummary(t *testing.T) {
-	if got := notesSummary("  a\r\nb  "); got != "a\nb" {
+	if got := notesSummary("  a\r\n\r\nb  "); got != "a\n\nb" {
 		t.Errorf("notesSummary = %q", got)
 	}
 	long := strings.Repeat("é", 700)
 	if got := []rune(notesSummary(long)); len(got) != 601 || got[600] != '…' {
 		t.Errorf("long notes are not cut to 600 characters: %d", len(got))
+	}
+}
+
+func TestNotesSummaryEndsAtAWord(t *testing.T) {
+	got := notesSummary(strings.Repeat("word ", 200))
+	if !strings.HasSuffix(got, " word…") || len([]rune(got)) > notesMax+1 {
+		t.Errorf("notesSummary = %q", got)
 	}
 }
 
