@@ -3,6 +3,11 @@
 All notable changes to mormiPrint are listed here, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the versions are the [releases](https://github.com/mormitech/mormiprint/releases).
 
+## 1.0.1 – 2026-12-29
+
+### Fixed
+- The macOS Dock and Finder show the app's name as mormiPrint instead of mormiprint.
+
 ## 1.0.0 – 2026-12-26
 
 ### Fixed
